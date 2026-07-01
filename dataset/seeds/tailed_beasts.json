@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "title": "Kurama (Nine-Tails)",
+      "content": "Kurama, also known as the Nine-Tails, is one of the nine tailed beasts. It is a kitsune with nine tails and immense chakra. Kurama was sealed inside Naruto Uzumaki at birth by Minato Namikaze, the Fourth Hokage. For years Kurama was hostile toward Naruto, but they eventually formed a partnership during the Fourth Shinobi World War. Kurama's chakra is orange-red and is among the most powerful of the tailed beasts.",
+      "metadata": {
+        "title": "Kurama (Nine-Tails)",
+        "category": "tailed_beast",
+        "character": "Kurama",
+        "village": null,
+        "source": "seed",
+        "tags": ["nine-tails", "jinchuriki", "naruto", "tailed beast"]
+      }
+    },
+    {
+      "title": "Shukaku (One-Tail)",
+      "content": "Shukaku is the One-Tail, a tailed beast sealed inside Gaara of Sunagakure. Shukaku takes the form of a raccoon dog (tanuki) and grants Gaara sand manipulation abilities and insomnia. Gaara was feared as a child due to Shukaku's influence until he learned to control the beast and later became the Kazekage.",
+      "metadata": {
+        "title": "Shukaku (One-Tail)",
+        "category": "tailed_beast",
+        "character": "Shukaku",
+        "village": "Sunagakure",
+        "source": "seed",
+        "tags": ["one-tail", "gaara", "sand", "tailed beast"]
+      }
+    },
+    {
+      "title": "Gyuki (Eight-Tails)",
+      "content": "Gyuki, the Eight-Tails, is a tailed beast with the appearance of an ox with octopus tentacles. It was sealed inside Killer B of Kumogakure. Killer B has full control over Gyuki and is known for his unique rapping style and mastery of kenjutsu combined with tailed beast chakra.",
+      "metadata": {
+        "title": "Gyuki (Eight-Tails)",
+        "category": "tailed_beast",
+        "character": "Gyuki",
+        "village": "Kumogakure",
+        "source": "seed",
+        "tags": ["eight-tails", "killer b", "tailed beast"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "shinobirag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ShinobiRAG dev launcher",
+  "scripts": {
+    "start": "node start.js"
+  }
+}

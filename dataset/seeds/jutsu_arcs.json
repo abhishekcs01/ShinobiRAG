@@ -1,0 +1,41 @@
+{
+  "entries": [
+    {
+      "title": "Chidori",
+      "content": "Chidori, also known as Lightning Cutter, is an S-rank ninjutsu created by Kakashi Hatake. It concentrates lightning chakra in the palm, producing a high-pitched chirping sound. The technique requires the Sharingan to safely navigate at its high speed. Sasuke Uchiha learned Chidori from Kakashi and developed variants including Chidori Sharp Spear and Kirin. Kakashi's Chidori was inspired by Minato Namikaze's Rasengan.",
+      "metadata": {
+        "title": "Chidori",
+        "category": "jutsu",
+        "character": "Kakashi Hatake",
+        "village": "Konohagakure",
+        "source": "seed",
+        "tags": ["lightning", "ninjutsu", "s-rank", "sharingan"]
+      }
+    },
+    {
+      "title": "Rasengan",
+      "content": "The Rasengan is an A-rank ninjutsu created by Minato Namikaze and taught to Jiraiya, who passed it to Naruto Uzumaki. It is a spinning sphere of chakra held in the palm without hand seals. Naruto developed variants including the Big Ball Rasengan, Planetary Rasengan, and combined it with Sage Mode and later Six Paths chakra. Boruto Uzumaki also uses a compressed Rasengan variant.",
+      "metadata": {
+        "title": "Rasengan",
+        "category": "jutsu",
+        "character": "Naruto Uzumaki",
+        "village": "Konohagakure",
+        "source": "seed",
+        "tags": ["chakra", "ninjutsu", "a-rank", "minato"]
+      }
+    },
+    {
+      "title": "Pain's Assault Arc",
+      "content": "The Pain's Assault arc is a major story arc in Naruto Shippuden. Akatsuki leader Pain invades Konohagakure searching for Naruto Uzumaki and the Nine-Tails. Pain's Six Paths destroy much of the village and kill many shinobi including Kakashi Hatake temporarily. Naruto returns from Mount Myoboku in Sage Mode and defeats the Deva Path. Nagato, moved by Naruto's conviction, uses his Rinnegan to revive those killed in the invasion before dying himself.",
+      "metadata": {
+        "title": "Pain's Assault Arc",
+        "category": "arc",
+        "arc": "Pain's Assault",
+        "village": "Konohagakure",
+        "organization": "Akatsuki",
+        "source": "seed",
+        "tags": ["pain", "konoha destruction", "sage mode", "rinnegan"]
+      }
+    }
+  ]
+}

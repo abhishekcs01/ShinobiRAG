@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "title": "Itachi Uchiha",
+      "content": "Itachi Uchiha was a prodigy of Konohagakure's Uchiha clan. He was an ANBU captain who later joined the Akatsuki organization. Itachi massacred his entire clan, sparing only his younger brother Sasuke. He possessed the Mangekyō Sharingan and was known for techniques including Amaterasu, Tsukuyomi, and Susanoo. Itachi's true motive was to protect Konoha from a coup orchestrated by the Uchiha clan and to allow Sasuke to gain strength to eventually kill him, freeing Sasuke from the curse of hatred.",
+      "metadata": {
+        "title": "Itachi Uchiha",
+        "category": "character",
+        "character": "Itachi Uchiha",
+        "clan": "Uchiha",
+        "village": "Konohagakure",
+        "organization": "Akatsuki",
+        "source": "seed",
+        "tags": ["sharingan", "anbu", "uchiha", "akatsuki"]
+      }
+    },
+    {
+      "title": "Sasuke Uchiha",
+      "content": "Sasuke Uchiha is the last surviving member of Konoha's Uchiha clan after the Uchiha Clan Downfall. He was a member of Team 7 alongside Naruto Uzumaki and Sakura Haruno under Kakashi Hatake. Sasuke left the village to seek power from Orochimaru to avenge his clan. He later joined the Akatsuki temporarily and fought in the Fourth Shinobi World War. Sasuke awakened the Mangekyō Sharingan and eventually the Rinnegan.",
+      "metadata": {
+        "title": "Sasuke Uchiha",
+        "category": "character",
+        "character": "Sasuke Uchiha",
+        "clan": "Uchiha",
+        "village": "Konohagakure",
+        "organization": "Akatsuki",
+        "source": "seed",
+        "tags": ["sharingan", "uchiha", "team7"]
+      }
+    },
+    {
+      "title": "Pain (Nagato)",
+      "content": "Pain is the leader of the Akatsuki and the figurehead of Amegakure. His real identity is Nagato, a war orphan from Amegakure trained by Jiraiya alongside Yahiko and Konan. After Yahiko's death, Nagato used the Rinnegan to control six corpses as the Six Paths of Pain. Pain invaded Konohagakure during the Pain's Assault arc, destroying much of the village and killing Jiraiya's mentor figure Hiruzen's successor path indirectly through Jiraiya's death earlier. Naruto defeated Pain and convinced Nagato to revive those killed in Konoha using the Outer Path: Samsara of Heavenly Life Technique.",
+      "metadata": {
+        "title": "Pain (Nagato)",
+        "category": "character",
+        "character": "Nagato",
+        "clan": null,
+        "village": "Amegakure",
+        "organization": "Akatsuki",
+        "arc": "Pain's Assault",
+        "source": "seed",
+        "tags": ["rinnegan", "akatsuki", "pain", "six paths"]
+      }
+    }
+  ]
+}

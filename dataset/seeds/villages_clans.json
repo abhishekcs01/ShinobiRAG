@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "title": "Konohagakure",
+      "content": "Konohagakure, also known as the Hidden Leaf Village, is one of the Five Great Shinobi Countries. It is located in the Land of Fire and was founded by Hashirama Senju and Madara Uchiha. The village is led by the Hokage. Notable clans include the Uchiha, Hyuga, Senju, and Sarutobi. Konoha has produced many legendary shinobi including the Sannin (Jiraiya, Tsunade, Orochimaru) and hosts the Academy where young ninja are trained.",
+      "metadata": {
+        "title": "Konohagakure",
+        "category": "village",
+        "village": "Konohagakure",
+        "source": "seed",
+        "tags": ["hidden leaf", "hokage", "land of fire"]
+      }
+    },
+    {
+      "title": "Sunagakure",
+      "content": "Sunagakure, the Hidden Sand Village, is located in the Land of Wind. It is led by the Kazekage. The village is known for puppet techniques and wind-style jutsu. Notable shinobi include the Kazekage lineage (Rasa, Gaara) and members of the Puppet Brigade.",
+      "metadata": {
+        "title": "Sunagakure",
+        "category": "village",
+        "village": "Sunagakure",
+        "source": "seed",
+        "tags": ["hidden sand", "kazekage", "land of wind"]
+      }
+    },
+    {
+      "title": "Uchiha Clan",
+      "content": "The Uchiha clan is one of the most powerful clans in Konohagakure, descended from Indra Otsutsuki. They possess the Sharingan kekkei genkai which can evolve into Mangekyō Sharingan and eventually Rinnegan under specific conditions. The clan was known for their fire-style jutsu, particularly the Great Fireball Technique. The Uchiha were isolated to the edge of the village due to suspicion after the Nine-Tails attack. The clan was nearly wiped out by Itachi Uchiha on orders from Konoha's leadership, with only Sasuke surviving.",
+      "metadata": {
+        "title": "Uchiha Clan",
+        "category": "clan",
+        "clan": "Uchiha",
+        "village": "Konohagakure",
+        "source": "seed",
+        "tags": ["sharingan", "kekkei genkai", "uchiha massacre"]
+      }
+    }
+  ]
+}

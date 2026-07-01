@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "title": "Akatsuki Organization",
+      "content": "Akatsuki is a criminal organization of S-rank missing-nin. Its stated goal is to capture all nine tailed beasts to power the Demonic Statue of the Outer Path for the Eye of the Moon Plan. Members wear black cloaks with red clouds. Known members include Itachi Uchiha, Kisame Hoshigaki, Deidara, Sasori, Hidan, Kakuzu, Pain (Nagato), Konan, Zetsu, Obito Uchiha (as Tobi), and Orochimaru (former member). The organization was founded by Yahiko, Nagato, and Konan in Amegakure before being co-opted by Obito.",
+      "metadata": {
+        "title": "Akatsuki Organization",
+        "category": "organization",
+        "organization": "Akatsuki",
+        "source": "seed",
+        "tags": ["criminal", "tailed beasts", "obito", "pain"]
+      }
+    },
+    {
+      "title": "Fourth Shinobi World War",
+      "content": "The Fourth Shinobi World War is the culminating conflict in Naruto Shippuden. The Allied Shinobi Forces, comprising all five great nations and Samurai of the Land of Iron, battle against Kabuto Yakushi's reanimated ninja army and later the Ten-Tails controlled by Obito and Madara Uchiha. Key events include Naruto and Kurama's partnership, Sasuke's return, the revival of the Hokage by Orochimaru, and Madara's activation of the Infinite Tsukuyomi.",
+      "metadata": {
+        "title": "Fourth Shinobi World War",
+        "category": "battle",
+        "arc": "Fourth Shinobi World War",
+        "source": "seed",
+        "tags": ["war", "ten-tails", "allied forces", "madara"]
+      }
+    }
+  ]
+}
