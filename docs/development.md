@@ -6,6 +6,7 @@
 conda create -n shinobirag python=3.11 -y
 conda activate shinobirag
 pip install -r requirements.txt
+pip install -e .
 cp .env.example .env
 ```
 
@@ -13,29 +14,32 @@ cp .env.example .env
 
 ```bash
 # API
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn shinobirag.api.main:app --reload --host 0.0.0.0 --port 8000
 
 # Frontend
 streamlit run frontend/streamlit_app.py
+
+# Or both via npm
+npm start
 ```
 
 ## Building the Knowledge Base
 
 ```bash
 # Seeds only (fast, offline)
-python -m scripts.ingest
+shinobirag-ingest
 
 # Scrape Fandom Wiki then ingest
-python -m scripts.scrape --source fandom --categories Characters,Jutsu --pages-per-category 10
-python -m scripts.ingest --no-seeds
+shinobirag-scrape --source fandom --categories Characters,Jutsu --pages-per-category 10
+shinobirag-ingest --no-seeds
 
 # Rebuild FAISS from existing chunks
-python -m scripts.rebuild_index
+shinobirag-rebuild-index
 ```
 
 ## Adding a New Seed File
 
-1. Create `dataset/seeds/your_topic.json` with this structure:
+1. Create `knowledge/source/seeds/your_topic.json` with this structure:
 
 ```json
 {
@@ -54,12 +58,12 @@ python -m scripts.rebuild_index
 }
 ```
 
-2. Run `python -m scripts.ingest` or trigger `POST /api/v1/ingest`.
+2. Run `shinobirag-ingest` or trigger `POST /api/v1/ingest`.
 
 ## Adding a New Scraper
 
-1. Subclass `MediaWikiScraper` in `app/services/ingestion/scrapers/base.py`.
-2. Set `api_url`, `source`, and `base_article_url`.
+1. Subclass `FandomWikiScraper` in `src/shinobirag/pipeline/scraping/base.py`.
+2. Set `api_url`, `source`, and `base_article_url` in a new module under `pipeline/scraping/`.
 3. Register in `IngestionPipeline.scrape()`.
 
 ## Tuning Retrieval
@@ -74,8 +78,8 @@ python -m scripts.rebuild_index
 ## Swapping Embedding Model
 
 1. Set `EMBEDDING_MODEL` in `.env`.
-2. Delete `data/faiss/` artifacts.
-3. Run `python -m scripts.rebuild_index`.
+2. Delete `knowledge/indexes/` artifacts.
+3. Run `shinobirag-rebuild-index`.
 
 ## Running Tests
 
@@ -86,6 +90,6 @@ pytest tests/ -v
 ## Linting
 
 ```bash
-ruff check app tests scripts
-ruff format app tests scripts
+ruff check src tests
+ruff format src tests
 ```

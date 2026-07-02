@@ -110,15 +110,16 @@ function main() {
   const apiPort = env.API_PORT || "8000";
   const streamlitPort = env.STREAMLIT_PORT || "8501";
 
-  const indexPath = env.FAISS_INDEX_PATH || "data/faiss/index.faiss";
+  const indexPath = env.FAISS_INDEX_PATH || "knowledge/indexes/faiss/index.faiss";
   if (!fs.existsSync(path.join(ROOT, indexPath))) {
     log(
       "FAISS index not found. Chat may refuse answers until you run:\n" +
-        `  ${python} -m scripts.ingest`
+        `  ${python} -m shinobirag.cli.ingest`
     );
   }
 
   runSync(python, ["-m", "pip", "install", "-r", "requirements.txt"], "Installing dependencies...");
+  runSync(python, ["-m", "pip", "install", "-e", "."], "Installing shinobirag package...");
 
   const backendEnv = {
     ...env,
@@ -137,7 +138,7 @@ function main() {
   children.push(
     spawnService(
       python,
-      ["-m", "uvicorn", "app.main:app", "--reload", "--host", apiHost, "--port", String(apiPort)],
+      ["-m", "uvicorn", "shinobirag.api.main:app", "--reload", "--host", apiHost, "--port", String(apiPort)],
       "backend",
       backendEnv
     )

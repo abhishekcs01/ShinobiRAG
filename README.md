@@ -4,8 +4,8 @@ An enterprise-grade Retrieval-Augmented Generation (RAG) assistant for the Narut
 
 ## Features
 
-- **Modern RAG pipeline** — embedding, FAISS similarity search, context assembly, LLM generation
-- **Multi-source ingestion** — Fandom Wiki, Narutopedia, curated seed files
+- **Modern RAG pipeline** — hybrid retrieval (FAISS + BM25), reranking, context compression, LLM generation
+- **Multi-source ingestion** — Fandom Wiki, Narutopedia, curated seed files, markdown
 - **Metadata filtering** — filter by category, village, character, clan, organization
 - **Source attribution** — every answer cites retrieved chunks with scores
 - **Conversation memory** — SQLite-backed multi-turn sessions
@@ -17,8 +17,8 @@ An enterprise-grade Retrieval-Augmented Generation (RAG) assistant for the Narut
 
 ```
 User → Streamlit → FastAPI → RAG Orchestrator
-                              ├── Retriever (BGE + FAISS)
-                              ├── LLM Provider
+                              ├── Retriever (BGE + FAISS + BM25)
+                              ├── LLM Provider (Ollama)
                               └── SQLite Memory
 ```
 
@@ -41,8 +41,9 @@ cd ShinobiRAG
 conda create -n shinobirag python=3.11 -y
 conda activate shinobirag
 
-# Install dependencies
+# Install dependencies and package
 pip install -r requirements.txt
+pip install -e .
 
 # Configure environment
 cp .env.example .env
@@ -53,20 +54,21 @@ cp .env.example .env
 
 ```bash
 # Ingest curated seed data (fast, works offline)
-python -m scripts.ingest
+shinobirag-ingest
 
 # Optional: scrape wiki sources
-python -m scripts.scrape --source fandom --categories Characters,Jutsu --pages-per-category 10
-python -m scripts.ingest
+shinobirag-scrape --source fandom --categories Characters,Jutsu --pages-per-category 10
+shinobirag-ingest
 ```
 
 ## Run
 
 ```bash
-# Terminal 1 — API server
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# Option A — dev launcher (backend + frontend)
+npm start
 
-# Terminal 2 — Streamlit UI
+# Option B — manual
+uvicorn shinobirag.api.main:app --reload --host 0.0.0.0 --port 8000
 streamlit run frontend/streamlit_app.py
 ```
 
@@ -99,29 +101,37 @@ All settings are in `.env`. Key variables:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `OLLAMA_MODEL` | `qwen2.5:7b-instruct` | Must match `ollama list` |
+| `OLLAMA_MODEL` | (auto-detect) | Must match `ollama list` |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API endpoint |
 | `EMBEDDING_MODEL` | `BAAI/bge-small-en-v1.5` | Sentence Transformers model |
-| `TOP_K` | `5` | Chunks retrieved per query |
-| `SIMILARITY_THRESHOLD` | `0.35` | Minimum score to answer |
-| `CHUNK_SIZE` | `512` | Characters per chunk |
-| `CHUNK_OVERLAP` | `64` | Overlap between chunks |
+| `TOP_K` | `6` | Chunks retrieved per query |
+| `SIMILARITY_THRESHOLD` | `0.30` | Minimum score to answer |
+| `CHUNK_SIZE` | `900` | Characters per chunk |
+| `CHUNK_OVERLAP` | `150` | Overlap between chunks |
 
 ## Project Structure
 
 ```
-app/           # FastAPI application
-├── api/       # Routes and dependency injection
-├── core/      # Config, logging, exceptions
-├── models/    # Domain models
-├── schemas/   # API DTOs
-└── services/  # RAG, LLM, ingestion, memory
-dataset/       # Raw, processed, seed data
-data/          # Runtime FAISS index + SQLite (gitignored)
-frontend/      # Streamlit UI
-scripts/       # CLI tools
-tests/         # Unit and integration tests
-docs/          # Architecture and development guides
+src/shinobirag/     # Installable Python package
+├── api/            # FastAPI routes and app factory
+├── core/           # Config, logging, factories
+├── domain/         # Models and API schemas
+├── pipeline/       # Scraping, cleaning, chunking, embedding, validation
+├── retrieval/      # RAG query pipeline
+├── storage/        # FAISS, BM25, embeddings, memory (code only)
+├── knowledge/      # Entity graph and alias resolution (code only)
+└── llm/            # Ollama provider
+knowledge/          # Knowledge assets (source tracked; pipeline outputs gitignored)
+├── source/         # Curated seeds and markdown (version-controlled)
+├── processed/      # Cleaned documents
+├── chunks/         # Chunked JSONL
+├── indexes/        # FAISS and BM25 indexes
+├── reports/        # Validation reports
+└── cache/          # Crawl state and raw scrape cache
+database/           # Runtime SQLite (conversations.db)
+frontend/           # Streamlit UI
+tests/              # Unit and integration tests
+docs/               # Architecture and development guides
 ```
 
 ## Development
@@ -131,19 +141,13 @@ docs/          # Architecture and development guides
 pytest tests/ -v
 
 # Lint
-ruff check app tests scripts
-ruff format app tests scripts
+ruff check src tests
+ruff format src tests
 ```
 
 See [docs/development.md](docs/development.md) for adding scrapers, seed files, and tuning retrieval.
 
-## Future Improvements
-
-- Cross-encoder reranker after FAISS retrieval
-- Hybrid BM25 + dense retrieval
-- Docker Compose deployment
-- RAG evaluation harness (RAGAS)
-- React/Next.js frontend
+Upgrading from the old layout? See [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## License
 

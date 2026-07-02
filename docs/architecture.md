@@ -23,49 +23,72 @@ User Question
 | Layer | Responsibility |
 |-------|----------------|
 | `frontend/` | Streamlit UI; calls REST API only |
-| `app/api/` | HTTP routes, request validation, SSE streaming |
-| `app/services/` | Business logic: RAG, ingestion, LLM, memory |
-| `app/models/` | Domain models (Document, Chunk) |
-| `app/schemas/` | API DTOs (Pydantic) |
-| `app/core/` | Config, logging, exceptions |
-| `dataset/` | Raw, processed, chunked data artifacts |
-| `data/` | Runtime FAISS index, BM25 index, SQLite DB (gitignored) |
-| `scripts/` | CLI for scrape, ingest, rebuild, validate |
+| `src/shinobirag/api/` | HTTP routes, request validation, SSE streaming |
+| `src/shinobirag/pipeline/` | Scrape, load, clean, chunk, embed, index, validate |
+| `src/shinobirag/retrieval/` | Query pipeline, orchestration, prompting |
+| `src/shinobirag/storage/` | FAISS, BM25, embeddings, SQLite memory (code) |
+| `src/shinobirag/knowledge/` | Entity graph and alias resolution (code) |
+| `src/shinobirag/llm/` | Ollama provider abstraction |
+| `src/shinobirag/domain/` | Domain models and API DTOs |
+| `src/shinobirag/core/` | Config, logging, shared factories |
+| `knowledge/` | Knowledge assets: source, processed, chunks, indexes, reports, cache |
+| `database/` | Runtime conversation SQLite DB |
+| `src/shinobirag/cli/` | Console entry points |
 
 ## Folder Structure
 
 ```
-app/
-├── main.py                 # FastAPI app factory
+src/shinobirag/
 ├── api/
+│   ├── main.py             # FastAPI app factory
 │   ├── deps.py             # Dependency injection
 │   └── routes/             # REST endpoints
 ├── core/
 │   ├── config.py           # pydantic-settings
+│   ├── factories.py        # Shared service wiring
 │   ├── logging.py
 │   └── exceptions.py
-├── data/
-│   ├── naruto_entities.json    # Entity alias graph
-│   └── expected_entities.json    # Validation checklist
-├── models/                 # Domain models
-├── schemas/                # API schemas
-└── services/
-    ├── aliases/            # AliasResolver
-    ├── embeddings/         # SentenceTransformer
-    ├── vectordb/           # FAISS + BM25 stores
-    ├── rag/                # Retriever, orchestrator, hybrid fusion
-    ├── llm/                # Provider abstraction
-    ├── memory/             # SQLite sessions
-    ├── validation/           # KB validation reports
-    └── ingestion/          # Pipeline + scrapers + enrichers
+├── domain/
+│   ├── models/             # Document, Chunk
+│   └── schemas/            # API DTOs
+├── pipeline/
+│   ├── orchestrator.py     # End-to-end pipeline orchestrator
+│   ├── scraping/           # Wiki crawlers, seed/markdown loaders
+│   ├── cleaning/           # Text cleaners and HTML enrichers
+│   ├── chunking/           # Text chunker
+│   ├── embedding/          # Index builder (FAISS + BM25)
+│   └── validation/         # KB coverage validator
+├── retrieval/              # Retriever, orchestrator, reranker, fusion
+├── storage/
+│   ├── embeddings/
+│   ├── vector/             # FAISS
+│   ├── sparse/             # BM25
+│   └── memory/             # SQLite sessions
+├── knowledge/
+│   ├── data/               # naruto_entities.json, expected_entities.json
+│   └── aliases/
+└── llm/
 ```
+
+## Data Lifecycle
+
+| Stage | Location | Git |
+|-------|----------|-----|
+| Curated inputs | `knowledge/source/seeds/`, `knowledge/source/markdown/` | tracked |
+| Entity graph | `src/shinobirag/knowledge/data/` | tracked |
+| Scrape cache | `knowledge/cache/raw/`, `knowledge/cache/crawl_state.json` | ignored |
+| Processed docs | `knowledge/processed/` | ignored |
+| Chunks | `knowledge/chunks/` | ignored |
+| FAISS / BM25 | `knowledge/indexes/` | ignored |
+| Validation reports | `knowledge/reports/` | ignored |
+| Conversations | `database/conversations.db` | ignored |
 
 ## Data Pipeline
 
-1. **Discover** — Tiered category registry crawls Fandom wiki categories (full or capped)
+1. **Discover** — Tiered category registry crawls Fandom wiki categories
 2. **Scrape** — Wikitext primary + rendered HTML infobox/section enrichment
-3. **Load seeds** — Curated JSON in `dataset/seeds/`
-4. **Load markdown** — Curated `.md` with YAML frontmatter in `dataset/markdown/`
+3. **Load seeds** — Curated JSON in `knowledge/source/seeds/`
+4. **Load markdown** — Curated `.md` in `knowledge/source/markdown/`
 5. **Clean** — Strip wikitext/HTML, normalize whitespace
 6. **Dedup** — Title + near-duplicate content removal
 7. **Alias enrich** — Inject aliases into content before embedding
@@ -86,22 +109,18 @@ app/
 | Rerank | Cross-encoder | top 20 → keep 6 |
 | Compress | `ContextCompressor` | 6000 char budget |
 
-## Configuration
-
-All settings are loaded from `.env` via `app/core/config.py`. See `.env.example` for the full list.
-
 ## CLI Commands
 
 ```bash
-# Full ingest from seeds + markdown + optional wiki crawl
-python -m scripts.ingest --scrape-source fandom --tier core
-
-# Validate index coverage
-python -m scripts.validate_kb
-
-# Rebuild indexes from existing chunks
-python -m scripts.rebuild_index
+shinobirag-ingest
+shinobirag-scrape --source fandom --tier core
+shinobirag-rebuild-index
+shinobirag-validate-kb
 ```
+
+## Configuration
+
+All settings are loaded from `.env` via `shinobirag.core.config`. See `.env.example` for the full list.
 
 ## Future Improvements
 

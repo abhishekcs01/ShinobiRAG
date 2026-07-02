@@ -217,5 +217,18 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Runtime artifacts
+# Runtime knowledge pipeline outputs (source/ is tracked)
+knowledge/processed/
+knowledge/chunks/
+knowledge/indexes/
+knowledge/reports/
+knowledge/cache/
+database/
+!knowledge/**/.gitkeep
+!database/.gitkeep
+
+# Legacy paths (removed)
 data/
+dataset/
+knowledge_base/
+storage/
